@@ -15,7 +15,7 @@ The tool works on the Hyperdrive configurations of the selected account:
 
 The token needs Account → Hyperdrive → Read.
 
-The `hyperdrive` toolset is off by default. Turn it on with the `toolsets` setting, naming the toolsets you want (the setting replaces the default list) or `all`, or add a tool with `tools: ["cloudflare_hyperdrive_read"]`. The setting is an option of the plugin, a flag of the command line or the variable `CLOUDFLARE_TOOLS_TOOLSETS`, as the README's Settings section says.
+The `hyperdrive` toolset is off by default. Turn it on with the `toolsets` setting, naming the toolsets you want (the setting replaces the default list) or `all`, or add a tool with `tools: ["cloudflare_hyperdrive_read"]`. The setting is an option of the plugin, a flag of the command line or the variable `CLOUDFLARE_TOOLS_TOOLSETS`, as [Settings](https://github.com/craft-agent/cloudflare-tools/blob/main/docs/settings.md) says.
 
 ## Methods
 

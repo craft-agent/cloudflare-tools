@@ -15,7 +15,7 @@ The tool reads the analytics of one zone, or of the Workers of the selected acco
 
 The token needs Zone → Analytics → Read for the zone reports, and Account → Account Analytics → Read for `workers`. The zone lookup of the zone reports also needs Zone Read, like the other zone tools.
 
-The `analytics` toolset is off by default. Turn it on with the `toolsets` setting, naming the toolsets you want (the setting replaces the default list) or `all`, or add this one tool with `tools: ["cloudflare_analytics_read"]`. The setting is an option of the plugin, a flag of the command line or the variable `CLOUDFLARE_TOOLS_TOOLSETS`, as the README's Settings section says.
+The `analytics` toolset is off by default. Turn it on with the `toolsets` setting, naming the toolsets you want (the setting replaces the default list) or `all`, or add this one tool with `tools: ["cloudflare_analytics_read"]`. The setting is an option of the plugin, a flag of the command line or the variable `CLOUDFLARE_TOOLS_TOOLSETS`, as [Settings](https://github.com/craft-agent/cloudflare-tools/blob/main/docs/settings.md) says.
 
 ## Methods
 
