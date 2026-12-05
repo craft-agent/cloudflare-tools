@@ -9,7 +9,7 @@ metadata:
 
 Confirmations described below apply to attended runs. With `unattended` on,
 a write runs without asking only under a grant that covers it; otherwise it
-is refused. See the README's "Writes no one is there to approve" section.
+is refused. See [Writes no one is there to approve](https://github.com/craft-agent/cloudflare-tools/blob/main/docs/permissions.md#writes-no-one-is-there-to-approve).
 
 The tools work on the rules of one zone of the selected account, kept by Cloudflare's Ruleset Engine, one list of rules per phase:
 
@@ -38,7 +38,7 @@ The token needs Zone → _permission_ → Read for the phases it reads, and Zone
 
 WAF custom rules, rate limiting rules and custom error rules are read only: the write tools refuse their phases. A phase takes only the one action in its row, and the tools refuse any other.
 
-The `rules` toolset is off by default. Turn it on with the `toolsets` setting, naming the toolsets you want (the setting replaces the default list) or `all`, or add a tool with `tools: ["cloudflare_rules_read"]`. The setting is an option of the plugin, a flag of the command line or the variable `CLOUDFLARE_TOOLS_TOOLSETS`, as the README's Settings section says.
+The `rules` toolset is off by default. Turn it on with the `toolsets` setting, naming the toolsets you want (the setting replaces the default list) or `all`, or add a tool with `tools: ["cloudflare_rules_read"]`. The setting is an option of the plugin, a flag of the command line or the variable `CLOUDFLARE_TOOLS_TOOLSETS`, as [Settings](https://github.com/craft-agent/cloudflare-tools/blob/main/docs/settings.md) says.
 
 ## Workflow
 

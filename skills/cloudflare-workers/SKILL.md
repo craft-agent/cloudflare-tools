@@ -9,7 +9,7 @@ metadata:
 
 Confirmations described below apply to attended runs. With `unattended` on,
 a write runs without asking only under a grant that covers it; otherwise it
-is refused. See the README's "Writes no one is there to approve" section.
+is refused. See [Writes no one is there to approve](https://github.com/craft-agent/cloudflare-tools/blob/main/docs/permissions.md#writes-no-one-is-there-to-approve).
 
 The tools inspect the Workers of the selected account and roll one back:
 

@@ -9,7 +9,7 @@ metadata:
 
 Confirmations described below apply to attended runs. With `unattended` on,
 a write runs without asking only under a grant that covers it; otherwise it
-is refused. See the README's "Writes no one is there to approve" section.
+is refused. See [Writes no one is there to approve](https://github.com/craft-agent/cloudflare-tools/blob/main/docs/permissions.md#writes-no-one-is-there-to-approve).
 
 The tools work on the Email Routing of the selected account:
 
@@ -25,7 +25,7 @@ The tools work on the Email Routing of the selected account:
 
 The token needs Zone → Email Routing Rules → Read for `routing` and `rules`, and Account → Email Routing Addresses → Read for `addresses`. Adding, changing or deleting a rule, and changing the catch-all, need Zone → Email Routing Rules → Edit, and adding or changing a forward needs Account → Email Routing Addresses → Read to check it. Adding or deleting a destination address needs Account → Email Routing Addresses → Edit; deleting one also needs Zone → Email Routing Rules → Read in every zone of the account.
 
-The `email` toolset is off by default. Turn it on with the `toolsets` setting, naming the toolsets you want (the setting replaces the default list) or `all`, or add a tool with `tools: ["cloudflare_email_read"]`. The setting is an option of the plugin, a flag of the command line or the variable `CLOUDFLARE_TOOLS_TOOLSETS`, as the README's Settings section says.
+The `email` toolset is off by default. Turn it on with the `toolsets` setting, naming the toolsets you want (the setting replaces the default list) or `all`, or add a tool with `tools: ["cloudflare_email_read"]`. The setting is an option of the plugin, a flag of the command line or the variable `CLOUDFLARE_TOOLS_TOOLSETS`, as [Settings](https://github.com/craft-agent/cloudflare-tools/blob/main/docs/settings.md) says.
 
 ## Methods
 
