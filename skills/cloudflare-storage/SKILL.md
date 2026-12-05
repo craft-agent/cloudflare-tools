@@ -9,7 +9,7 @@ metadata:
 
 Confirmations described below apply to attended runs. With `unattended` on,
 a write runs without asking only under a grant that covers it; otherwise it
-is refused. See the README's "Writes no one is there to approve" section.
+is refused. See [Writes no one is there to approve](https://github.com/craft-agent/cloudflare-tools/blob/main/docs/permissions.md#writes-no-one-is-there-to-approve).
 
 The tools read the R2 buckets, Workers KV namespaces and D1 databases of the selected account by their names and metadata, create an empty one, and delete one that is empty:
 
@@ -21,7 +21,7 @@ The tools read the R2 buckets, Workers KV namespaces and D1 databases of the sel
 
 The token needs, per store, Account → Workers R2 Storage → Read, Account → Workers KV Storage → Read, or Account → D1 → Read; creating and deleting need Edit instead of Read.
 
-The `storage` toolset is off by default. Turn it on with the `toolsets` setting, naming the toolsets you want (the setting replaces the default list) or `all`, or add single tools with `tools: ["cloudflare_storage_read"]`. The setting is an option of the plugin, a flag of the command line or the variable `CLOUDFLARE_TOOLS_TOOLSETS`, as the README's Settings section says.
+The `storage` toolset is off by default. Turn it on with the `toolsets` setting, naming the toolsets you want (the setting replaces the default list) or `all`, or add single tools with `tools: ["cloudflare_storage_read"]`. The setting is an option of the plugin, a flag of the command line or the variable `CLOUDFLARE_TOOLS_TOOLSETS`, as [Settings](https://github.com/craft-agent/cloudflare-tools/blob/main/docs/settings.md) says.
 
 ## Methods
 

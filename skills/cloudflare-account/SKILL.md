@@ -25,7 +25,7 @@ Credentials come from environment variables, never from tool arguments:
 
 - Unlabeled pair: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (picked by `account: "default"` or when `account` is omitted).
 - Labeled pairs: `CLOUDFLARE_API_TOKEN_<LABEL>` and `CLOUDFLARE_ACCOUNT_ID_<LABEL>` in uppercase (picked by `account: "<label>"` in lowercase).
-- Every token must be accompanied by its 32-character account id. Global API Keys are refused. See the README's Credentials section for details.
+- Every token must be accompanied by its 32-character account id. Global API Keys are refused. See [Credentials](https://github.com/craft-agent/cloudflare-tools/blob/main/docs/settings.md#credentials) for details.
 - When `account` is omitted, the tool picks the default unlabeled pair, or the only label when no default is set. If several labels exist without a default, the call fails and lists them.
 
 ## Audit Logs

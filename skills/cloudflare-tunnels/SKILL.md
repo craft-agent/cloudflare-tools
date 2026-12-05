@@ -9,7 +9,7 @@ metadata:
 
 Confirmations described below apply to attended runs. With `unattended` on,
 a write runs without asking only under a grant that covers it; otherwise it
-is refused. See the README's "Writes no one is there to approve" section.
+is refused. See [Writes no one is there to approve](https://github.com/craft-agent/cloudflare-tools/blob/main/docs/permissions.md#writes-no-one-is-there-to-approve).
 
 The tools read, publish through and change the Cloudflare Tunnels of the selected account:
 
@@ -22,7 +22,7 @@ The tools read, publish through and change the Cloudflare Tunnels of the selecte
 
 The token needs Account → Cloudflare One Connector: cloudflared → Read to read; Account → Cloudflare One Connector: cloudflared → Edit and Zone → DNS → Edit to publish or withdraw a hostname; Account → Cloudflare One Connector: cloudflared → Edit (and Zone → DNS → Read, to report the record) to change where one goes.
 
-The `tunnels` toolset is off by default. Turn it on with the `toolsets` setting, naming the toolsets you want (the setting replaces the default list) or `all`, or add single tools with `tools: ["cloudflare_tunnel_read", "cloudflare_tunnel_route_add"]`. The setting is an option of the plugin, a flag of the command line or the variable `CLOUDFLARE_TOOLS_TOOLSETS`, as the README's Settings section says.
+The `tunnels` toolset is off by default. Turn it on with the `toolsets` setting, naming the toolsets you want (the setting replaces the default list) or `all`, or add single tools with `tools: ["cloudflare_tunnel_read", "cloudflare_tunnel_route_add"]`. The setting is an option of the plugin, a flag of the command line or the variable `CLOUDFLARE_TOOLS_TOOLSETS`, as [Settings](https://github.com/craft-agent/cloudflare-tools/blob/main/docs/settings.md) says.
 
 ## Methods
 

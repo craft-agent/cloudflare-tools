@@ -107,8 +107,9 @@ Each finding that decides the verdict is listed by file, line and rule
 - **The accepted caution** is the tunnel tools naming the permission
   "Cloudflare One Connector: cloudflared", Cloudflare's own name. Hermes's
   `tunnel_service` rule matches `cloudflared`, so the verdict stays `caution`
-  and Hermes asks before installing, as the README says. The scan accepts
-  only those findings, the `tunnel_service` ones on a line with that exact
+  and Hermes asks before installing, as
+  [`docs/install.md`](docs/install.md#hermes-agent) says. The scan accepts only
+  those findings, the `tunnel_service` ones on a line with that exact
   name (`ACCEPTED_FINDINGS` in `scripts/hermes_scan.py`): it lists them as
   warnings and passes. Any other finding that asks still fails the run. Keep
   the name exact and keep the word out of other text, so no other finding
