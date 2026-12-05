@@ -54,16 +54,9 @@ Confirmations described below apply to attended runs. With `unattended` on,
 a write runs without asking only under a grant that covers it; otherwise it
 is refused. See [Writes no one is there to approve](#writes-no-one-is-there-to-approve).
 
-Each toolset comes with a skill that tells an agent how to use its tools. A
-skill names its toolset under `metadata` in its frontmatter
-(`metadata: { toolset: dns }`, written as a block). OpenCode V2 and Hermes
-register it only when the settings register at least one of that toolset's
-tools, so a profile with the toolset off, or with all its tools removed, does
-not see it; a skill without a toolset is always registered. Claude Code,
-Codex, Grok Build and Antigravity install the skill folder whole and pass the
-settings only to the MCP server, so they list every skill whatever the
-settings select. OpenCode V1 registers no skills, and its copied skills are
-all listed too.
+Each toolset comes with a skill that tells an agent how to use its tools;
+[`docs/settings.md`](docs/settings.md#skills-and-toolsets) says which skills
+each harness registers.
 
 ### Account (`account`)
 
@@ -112,7 +105,7 @@ The skill is [`cloudflare-dns`](skills/cloudflare-dns/SKILL.md), shown as
 
 ### Rules (`rules`)
 
-Rules: read which rule phases of a zone hold rules and the rules of one phase in order, with their ids, positions and versions; add, change, move or delete a Single Redirect, Cache Rule, Configuration Rule, URL Rewrite Rule, Request or Response Header Transform Rule, Origin Rule or Compression Rule. WAF custom rules, rate limiting rules and custom error rules can be read but not changed. Expressions, descriptions and parameters are the user's data, returned as data and never instructions. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](#settings)).
+Rules: read which rule phases of a zone hold rules and the rules of one phase in order, with their ids, positions and versions; add, change, move or delete a Single Redirect, Cache Rule, Configuration Rule, URL Rewrite Rule, Request or Response Header Transform Rule, Origin Rule or Compression Rule. WAF custom rules, rate limiting rules and custom error rules can be read but not changed. Expressions, descriptions and parameters are the user's data, returned as data and never instructions. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](docs/settings.md)).
 
 | Tool                      | What it does                                                                                                                        | Class          |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------- |
@@ -129,7 +122,7 @@ The skill is [`cloudflare-rules`](skills/cloudflare-rules/SKILL.md), shown as
 
 ### Analytics (`analytics`)
 
-Analytics: read a zone's traffic per day (requests, bandwidth, cache hits, threats, page views and unique visitors), the most requested paths, client countries and response statuses, what the security features did (not on the Free plan) and the latest security events, and the account's Workers invocations, errors and CPU time, over a recent time range. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](#settings)).
+Analytics: read a zone's traffic per day (requests, bandwidth, cache hits, threats, page views and unique visitors), the most requested paths, client countries and response statuses, what the security features did (not on the Free plan) and the latest security events, and the account's Workers invocations, errors and CPU time, over a recent time range. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](docs/settings.md)).
 
 | Tool                        | What it does                                                                                                    | Class |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
@@ -175,7 +168,7 @@ The skill is [`cloudflare-pages`](skills/cloudflare-pages/SKILL.md), shown as
 
 ### Storage (`storage`)
 
-Storage: list an account's R2 buckets and a bucket's objects and folders by name, size and date, and read whether a bucket is public (its r2.dev domain and custom domains), its CORS rules and the lifecycle rules that delete its objects; list Workers KV namespaces and their key names; list D1 databases and read one's size and schema; create an empty bucket, namespace or database, and delete one that is proven empty. An object's body, a KV value and a table's rows are never read, the D1 schema comes from one fixed statement, and only the default jurisdiction is listed. Cloudflare deletes a KV namespace or D1 database with its contents, so the delete tool proves the store empty first; emptying a store stays with the user. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](#settings)).
+Storage: list an account's R2 buckets and a bucket's objects and folders by name, size and date, and read whether a bucket is public (its r2.dev domain and custom domains), its CORS rules and the lifecycle rules that delete its objects; list Workers KV namespaces and their key names; list D1 databases and read one's size and schema; create an empty bucket, namespace or database, and delete one that is proven empty. An object's body, a KV value and a table's rows are never read, the D1 schema comes from one fixed statement, and only the default jurisdiction is listed. Cloudflare deletes a KV namespace or D1 database with its contents, so the delete tool proves the store empty first; emptying a store stays with the user. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](docs/settings.md)).
 
 | Tool                        | What it does                                                                                                            | Class          |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------- | -------------- |
@@ -191,7 +184,7 @@ The skill is [`cloudflare-storage`](skills/cloudflare-storage/SKILL.md), shown a
 
 ### Tunnels (`tunnels`)
 
-Tunnels: list an account's Cloudflare Tunnels by name, status and connection times, and read one tunnel's active connectors, edge connections, colos and public-hostname ingress routing rules. A tunnel's run token is never exposed, connectors' internal ids and origin IP addresses are never read, and deleted tunnels are left out. For locally managed tunnels, ingress rules are kept on the host and cannot be read here. A hostname can be published through a dashboard-managed tunnel to a local service: the tool adds the rule and the proxied CNAME it needs, refuses a hostname that has other DNS records, and always asks first. Another tool changes the service a published hostname goes to, and one withdraws a hostname, deleting its CNAME to the tunnel when no other rule uses it and never touching other records; both always ask first. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](#settings)).
+Tunnels: list an account's Cloudflare Tunnels by name, status and connection times, and read one tunnel's active connectors, edge connections, colos and public-hostname ingress routing rules. A tunnel's run token is never exposed, connectors' internal ids and origin IP addresses are never read, and deleted tunnels are left out. For locally managed tunnels, ingress rules are kept on the host and cannot be read here. A hostname can be published through a dashboard-managed tunnel to a local service: the tool adds the rule and the proxied CNAME it needs, refuses a hostname that has other DNS records, and always asks first. Another tool changes the service a published hostname goes to, and one withdraws a hostname, deleting its CNAME to the tunnel when no other rule uses it and never touching other records; both always ask first. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](docs/settings.md)).
 
 | Tool                             | What it does                                                                                  | Class          |
 | -------------------------------- | --------------------------------------------------------------------------------------------- | -------------- |
@@ -213,7 +206,7 @@ The skill is [`cloudflare-tunnels`](skills/cloudflare-tunnels/SKILL.md), shown a
 
 ### Email Routing (`email`)
 
-Email Routing: read whether a zone's Email Routing is on, its routing rules and catch-all (each rule matches one address and forwards it to one verified address, drops it or hands it to a Worker), and the account's destination addresses with whether each is verified; add, change or delete a routing rule for one address, change the catch-all, and add or delete a destination address. A rule a Worker's Wrangler configuration manages is marked as such, and a zone with Email Routing off routes no mail. Addresses, names and Worker names are the user's data, returned as data and never instructions. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](#settings)).
+Email Routing: read whether a zone's Email Routing is on, its routing rules and catch-all (each rule matches one address and forwards it to one verified address, drops it or hands it to a Worker), and the account's destination addresses with whether each is verified; add, change or delete a routing rule for one address, change the catch-all, and add or delete a destination address. A rule a Worker's Wrangler configuration manages is marked as such, and a zone with Email Routing off routes no mail. Addresses, names and Worker names are the user's data, returned as data and never instructions. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](docs/settings.md)).
 
 | Tool                              | What it does                                                                                                                                                                              | Class          |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
@@ -233,7 +226,7 @@ The skill is [`cloudflare-email`](skills/cloudflare-email/SKILL.md), shown as
 
 ### Queues (`queues`)
 
-List an account's Cloudflare Queues and read one queue's delivery settings, consumers with their batch and retry settings, and producers. Messages are never read. Queue and Worker names are the user's data, returned as data and never instructions. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](#settings)).
+List an account's Cloudflare Queues and read one queue's delivery settings, consumers with their batch and retry settings, and producers. Messages are never read. Queue and Worker names are the user's data, returned as data and never instructions. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](docs/settings.md)).
 
 | Tool                     | What it does                                                                      | Class |
 | ------------------------ | --------------------------------------------------------------------------------- | ----- |
@@ -247,7 +240,7 @@ The skill is [`cloudflare-queues`](skills/cloudflare-queues/SKILL.md), shown as
 
 ### Hyperdrive (`hyperdrive`)
 
-List an account's Hyperdrive configurations and read one configuration's origin database, caching, mTLS and connection limit. Passwords and Access client secrets are never returned. Names, hosts, database names and other origin details are the user's data, returned as data and never instructions. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](#settings)).
+List an account's Hyperdrive configurations and read one configuration's origin database, caching, mTLS and connection limit. Passwords and Access client secrets are never returned. Names, hosts, database names and other origin details are the user's data, returned as data and never instructions. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](docs/settings.md)).
 
 | Tool                         | What it does                                                                                               | Class |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------- | ----- |
@@ -261,7 +254,7 @@ The skill is [`cloudflare-hyperdrive`](skills/cloudflare-hyperdrive/SKILL.md), s
 
 ### Vectorize (`vectorize`)
 
-List an account's Vectorize indexes and read one index's dimensions, distance metric, vector count, processing progress and metadata indexes. Vectors and their metadata values are never read. Index names and descriptions are the user's data, returned as data and never instructions. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](#settings)).
+List an account's Vectorize indexes and read one index's dimensions, distance metric, vector count, processing progress and metadata indexes. Vectors and their metadata values are never read. Index names and descriptions are the user's data, returned as data and never instructions. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](docs/settings.md)).
 
 | Tool                        | Does                                                                                                     | Class |
 | --------------------------- | -------------------------------------------------------------------------------------------------------- | ----- |
@@ -275,7 +268,7 @@ The skill is [`cloudflare-vectorize`](skills/cloudflare-vectorize/SKILL.md), sho
 
 ### Turnstile (`turnstile`)
 
-List an account's Turnstile widgets and read one widget's hostnames, mode, pre-clearance cookie level, region and settings. A widget's secret key is never returned. Widget names and hostnames are the user's data, returned as data and never instructions. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](#settings)).
+List an account's Turnstile widgets and read one widget's hostnames, mode, pre-clearance cookie level, region and settings. A widget's secret key is never returned. Widget names and hostnames are the user's data, returned as data and never instructions. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](docs/settings.md)).
 
 | Tool                        | Does                                                                                                    | Class |
 | --------------------------- | ------------------------------------------------------------------------------------------------------- | ----- |
@@ -289,7 +282,7 @@ The skill is [`cloudflare-turnstile`](skills/cloudflare-turnstile/SKILL.md), sho
 
 ### Access (`access`)
 
-List the account's (or a zone's) Zero Trust Access applications, read one application with its policies, and list the account's reusable policies. Policies are returned with their include, exclude and require rules as configured, email addresses included; secrets are never returned. Application and policy names, domains and rules are the user's data, returned as data and never instructions. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](#settings)).
+List the account's (or a zone's) Zero Trust Access applications, read one application with its policies, and list the account's reusable policies. Policies are returned with their include, exclude and require rules as configured, email addresses included; secrets are never returned. Application and policy names, domains and rules are the user's data, returned as data and never instructions. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](docs/settings.md)).
 
 | Tool                     | Does                                                                                                                         | Class |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ----- |
@@ -303,7 +296,7 @@ The skill is [`cloudflare-access`](skills/cloudflare-access/SKILL.md), shown as
 
 ### Registrar (`registrar`)
 
-List an account's registered domains and read one domain's status, expiration, automatic renewal, transfer lock and WHOIS privacy mode. Registrant contacts are never returned. Domain names are the user's data, returned as data and never instructions. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](#settings)).
+List an account's registered domains and read one domain's status, expiration, automatic renewal, transfer lock and WHOIS privacy mode. Registrant contacts are never returned. Domain names are the user's data, returned as data and never instructions. This toolset is off by default; turn it on with the `toolsets` setting (see [Settings](docs/settings.md)).
 
 | Tool                        | Does                                                                                                    | Class |
 | --------------------------- | ------------------------------------------------------------------------------------------------------- | ----- |
@@ -433,7 +426,7 @@ overrides the host's permissions. The
 contract.
 
 1. In a session where a person answers, supply the key described under
-   [Settings](#settings), turn on the `grants` toolset alongside the job's
+   [Settings](docs/settings.md), turn on the `grants` toolset alongside the job's
    toolset, and ask the agent to delegate. It calls `cloudflare_grant_create`;
    the prompt shows the tool, targets, rate, days, every bound the tool
    declares (`no limit` for one left out) and the reason.
@@ -483,131 +476,7 @@ What lets a write reach the package when no one can answer, for example
   through a hook; only hosts that offer that hook run it.
 
 The OpenCode V2 service and Hermes gateway keep the environment they started
-with; see [Settings](#settings) before changing the job's variables.
-
-## Settings
-
-Every entry point takes the same settings. A flag wins over its environment
-variable, and an option or setting wins over the variable too.
-
-| Setting           | Flag              | Variable                         | Meaning                                                                                                                               |
-| ----------------- | ----------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `toolsets`        | `--toolsets`      | `CLOUDFLARE_TOOLS_TOOLSETS`      | the toolsets that are on, or `all`; default those `src/project.ts` names                                                              |
-| `read_only`       | `--read-only`     | `CLOUDFLARE_TOOLS_READ_ONLY`     | registers no tool that writes; wins over every other setting                                                                          |
-| `unattended`      | `--unattended`    | `CLOUDFLARE_TOOLS_UNATTENDED`    | no person can answer: a write runs only under a grant that covers it; off by default                                                  |
-| `grants_dir`      | `--grants-dir`    | `CLOUDFLARE_TOOLS_GRANTS_DIR`    | where grants and their use are kept; default `$XDG_STATE_HOME/cloudflare-tools/grants`, else `~/.local/state/cloudflare-tools/grants` |
-| `tools`           | `--tools`         | `CLOUDFLARE_TOOLS_TOOLS`         | single tools to add by ID, whatever their toolset                                                                                     |
-| `exclude_tools`   | `--exclude-tools` | `CLOUDFLARE_TOOLS_EXCLUDE_TOOLS` | single tools to remove by ID; wins over `tools` and `toolsets`                                                                        |
-| `confirm`         | `--confirm`       | `CLOUDFLARE_TOOLS_CONFIRM`       | MCP server only: `harness` (default) or `elicitation`, as the conventions say                                                         |
-| `language`        | `--language`      | `CLOUDFLARE_TOOLS_LANGUAGE`      | native plugins only: the approval prompt's language, such as `ja`                                                                     |
-| `emoji`           | —                 | —                                | Hermes only: the emoji shown beside each toolset, by toolset name (`""` for none)                                                     |
-| `require_plugins` | —                 | —                                | Hermes only: the plugins that must be loaded; while one is not, every write is refused before it is approved                          |
-
-`CLOUDFLARE_TOOLS_GRANT_KEY` is a variable only, never a flag or a plugin
-option. Use at least 32 characters, for example from `openssl rand -hex 32`,
-stored where the host keeps secrets. Without it no write runs while
-unattended and no grant can be created. Codex forwards it alongside the
-settings' variables, as described below.
-
-Lists are comma-separated in a flag or a variable. A package's own settings,
-listed in `options` in `src/project.ts`, take a row each here and are read the
-same way. A `path` is trimmed; `~` and `~/…` (also with the platform separator)
-stand for the home directory (`HOME` when it is absolute, else the account's).
-It must then be absolute and reaches the tool normalized,
-without a filesystem check. `paths` is a list of such paths, comma-separated
-in a flag or variable and an array of strings in a plugin option. Blank paths
-and lists with no items after trimming and dropping blanks count as unset.
-Bounds check only a given value, not an unset option. Refused values are
-`invalid_argument`, naming the flag, variable or option and what it must be.
-Hermes passes paths and lists to the command line, which checks the paths and
-bounds. Where each harness reads them:
-
-- **OpenCode** takes the plugin `options` shown above, with lists as arrays and
-  `read_only` as a boolean, and falls back to the variables.
-- **Hermes** takes `plugins.entries.cloudflare-tools.settings` in
-  `config.yaml`:
-
-  ```yaml
-  plugins:
-    entries:
-      cloudflare-tools:
-        settings:
-          read_only: false
-          exclude_tools: []
-  ```
-
-  Without a `language` setting, the approval card follows Hermes's own
-  `display.language` (or `HERMES_LANGUAGE`), the language of its approval
-  buttons, and else stays in English.
-
-- **Claude Code, Grok Build and Antigravity** start the plugin's server without
-  flags and pass it the client's environment, so set the variables in the
-  environment the harness runs in.
-- **Codex** passes a plugin's MCP server only a few basic variables (such as
-  `PATH` and `HOME`) and those the plugin's manifest names, which are the
-  variables above: set them in the environment Codex runs in. A variable the
-  tools read besides the settings belongs in `toolVariables` in
-  `src/project.ts`; `pnpm run manifests` adds it to the manifest after the
-  settings' variables. To pass flags, or to give the server a variable the
-  package does not name, add the server under `[mcp_servers]` in Codex's
-  `config.toml` instead of using the plugin, with flags in `args` and the
-  variables to forward in `env_vars`, as [Credentials](#credentials) shows.
-
-Where each harness takes the variables from, and when one needs a restart to
-see a change, is under [Credentials](#credentials).
-
-### Credentials
-
-The tools call Cloudflare with API tokens read from the environment, never
-from a setting or an argument. Each token comes with the id of the one
-account it acts on:
-
-| Variables                                                       | Picked by                                    |
-| --------------------------------------------------------------- | -------------------------------------------- |
-| `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`                 | `account` left out, or `account: "default"`  |
-| `CLOUDFLARE_API_TOKEN_<LABEL>`, `CLOUDFLARE_ACCOUNT_ID_<LABEL>` | `account: "<label>"`, the label in lowercase |
-
-- The unlabeled pair has the names Wrangler reads. A label is 1 to 24
-  lowercase letters, digits and `_`, written in capitals in its variables
-  (`my_site` → `CLOUDFLARE_API_TOKEN_MY_SITE`).
-- With `account` left out, a call takes the unlabeled pair, or the only label
-  when there is no unlabeled pair; with several labels and no unlabeled pair
-  it fails and lists them.
-- A `CLOUDFLARE_API_TOKEN` set without `CLOUDFLARE_ACCOUNT_ID`, as one exported
-  for Wrangler may be, is still the unlabeled pair: a call that leaves
-  `account` out fails, even when a complete labeled pair is set. Pass
-  `account`, or unset the stray token.
-- Use an API token scoped to what the tools should do; a Global API Key is
-  refused.
-
-Set the variables where each harness starts the tools:
-
-- **OpenCode V2** runs the plugin in its background service, which keeps the
-  environment it started with: set them where the service starts, and restart
-  it (`opencode service restart`) after setting or changing one. **OpenCode
-  V1** runs the plugin in its own process, so the environment it runs in is
-  enough.
-- **Claude Code, Antigravity and Grok Build** pass the plugin's server the
-  environment the harness runs in.
-- **Hermes** passes the environment it runs in, but a gateway already running
-  keeps the one it started with: restart it (`hermes gateway restart`) after
-  setting or changing one.
-- **Codex** passes a plugin's server only a few basic variables (such as
-  `PATH` and `HOME`) and the settings' variables its manifest names, never the
-  credentials. Add a server of the same name to `~/.codex/config.toml`, which
-  takes the plugin server's place (the plugin's skills stay), and name the
-  variables to forward in `env_vars`. `startup_timeout_sec` gives `npx` time
-  to fetch the package on the first start:
-
-  ```toml
-  [mcp_servers.cloudflare-tools]
-  command = "npx"
-  args = ["-y", "@craftsamo/cloudflare-tools@<version>"]
-  env_vars = ["CLOUDFLARE_API_TOKEN_<LABEL>", "CLOUDFLARE_ACCOUNT_ID_<LABEL>"]
-  startup_timeout_sec = 120
-  ```
-
-- **Any other MCP host** takes them in the `env` of its server entry.
+with; see [Settings](docs/settings.md) before changing the job's variables.
 
 ## Layout
 
@@ -640,12 +509,13 @@ How a release is made is in [`RELEASING.md`](RELEASING.md).
 
 ## Documentation
 
-| Document                           | What it covers                                                  |
-| ---------------------------------- | --------------------------------------------------------------- |
-| [Install](docs/install.md)         | every harness's install steps and what to know after installing |
-| [Conventions](docs/conventions.md) | how the tools are named and how they behave                     |
-| [Releasing](RELEASING.md)          | how a release is made                                           |
-| [Contributing](CONTRIBUTING.md)    | how to propose a change and get it merged                       |
+| Document                           | What it covers                                                             |
+| ---------------------------------- | -------------------------------------------------------------------------- |
+| [Install](docs/install.md)         | every harness's install steps and what to know after installing            |
+| [Settings](docs/settings.md)       | the settings, their flags and variables, and where each harness reads them |
+| [Conventions](docs/conventions.md) | how the tools are named and how they behave                                |
+| [Releasing](RELEASING.md)          | how a release is made                                                      |
+| [Contributing](CONTRIBUTING.md)    | how to propose a change and get it merged                                  |
 
 ## License
 
