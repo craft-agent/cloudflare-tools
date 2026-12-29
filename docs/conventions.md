@@ -753,6 +753,16 @@ package adds to it.
   promise a write the call would not make. Where `execute` would refuse,
   `describe` throws, and a native plugin then asks no one: the call fails
   with its own message.
+- **A tool whose arguments do not say what is lost needs its description**
+  (see "Write classes"). A delete names a record, a rule or a store by its
+  id, a rollback the version it puts back but not the one it takes away, and
+  a weaker setting not the value it lowers. So `cloudflare_dns_record_delete`,
+  `cloudflare_rules_delete`, `cloudflare_email_rule_delete`,
+  `cloudflare_tunnel_route_remove`, `cloudflare_storage_delete`,
+  `cloudflare_pages_rollback`, `cloudflare_workers_rollback` and
+  `cloudflare_zone_setting_weaken` declare `needsDescription`: while
+  Cloudflare cannot be read, they are refused instead of being asked about
+  by an id.
 - **Values are what Cloudflare reports**: the zone's name, a record's name
   relative to its zone (`@` for the apex), the value it holds now. An
   argument stands in only for what does not exist yet, and then as the call
