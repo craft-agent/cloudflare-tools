@@ -206,6 +206,7 @@ export function defineWorkersRollback(deps?: CloudflareDeps): RollbackSpec {
       }
     },
     describe: (args, ctx) => describeRollback(args, ctx, deps),
+    needsDescription: true,
     async execute(args, ctx) {
       const { script, request, client, history } = await planRollback(args, ctx, deps)
       await confirmWrite(spec, ctx, confirmation(script, client.label, request, history))

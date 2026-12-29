@@ -167,6 +167,7 @@ export function defineEmailRuleDelete(deps?: CloudflareDeps): RuleDeleteSpec {
     targets: (args, ctx) =>
       ruleTargetsOf(args, ctx, deps, ({ accountId, zone, rule }) => [ruleTarget(accountId, zone.id, rule.to)]),
     describe: (args, ctx) => describeRuleDelete(args, ctx, deps),
+    needsDescription: true,
     async execute(args, ctx) {
       const { client, zone, current, catchAll } = await planRuleDelete(args, ctx, deps)
 

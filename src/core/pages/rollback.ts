@@ -120,6 +120,7 @@ export function definePagesRollback(deps?: CloudflareDeps): RollbackSpec {
       }
     },
     describe: (args, ctx) => describeRollback(args, ctx, deps),
+    needsDescription: true,
     async execute(args, ctx) {
       const { project, request, client, canonical, serving, target } = await planRollback(args, ctx, deps)
       await confirmWrite(spec, ctx, confirmation(project, client.label, serving, target))

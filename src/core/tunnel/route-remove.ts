@@ -162,6 +162,7 @@ export function defineTunnelRouteRemove(deps?: CloudflareDeps): RouteRemoveSpec 
     output,
     targets: (args, ctx) => routeTargets(args, ctx, deps),
     describe: (args, ctx) => describeCall(args, ctx, deps),
+    needsDescription: true,
     async execute(args, ctx) {
       const { hostname, key, client, plan } = await planCall(args, ctx, deps)
       await confirmWrite(spec, ctx, confirmation(plan, key))

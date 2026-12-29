@@ -117,6 +117,7 @@ export function defineRulesDelete(deps?: CloudflareDeps): RuleDeleteSpec {
       const { zone, current } = await planRuleDelete(args, ctx, deps)
       return describeRuleDelete(args.phase, zone.name, current)
     },
+    needsDescription: true,
     async execute(args, ctx) {
       const { client, zone, ruleset, current } = await planRuleDelete(args, ctx, deps)
 

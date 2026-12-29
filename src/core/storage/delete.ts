@@ -172,6 +172,7 @@ export function defineStorageDelete(deps?: CloudflareDeps): DeleteSpec {
     output,
     targets: (args, ctx) => storeTargets(args.account, args.kind, () => storeKey(args), ctx, deps),
     describe: (args, ctx) => describeDelete(args, ctx, deps),
+    needsDescription: true,
     async execute(args, ctx) {
       const { key, client, store } = await planDelete(args, ctx, deps)
 

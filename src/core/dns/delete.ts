@@ -174,6 +174,7 @@ export function defineDnsRecordDelete(deps?: CloudflareDeps): DeleteSpec {
     output,
     targets: (args, ctx) => deleteTargets(args, ctx, deps),
     describe: (args, ctx) => describeDelete(args, ctx, deps),
+    needsDescription: true,
     execute: (args, ctx) => deleteRecords(spec, args, ctx, deps),
   })
   return spec
