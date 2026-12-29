@@ -15,7 +15,7 @@ SKILL_PREFIX = "cloudflare-"
 #: such as its account's ID. A name that ends in ``*`` stands for every variable that starts so. Where one gateway
 #: serves several profiles, a tool gets the calling profile's value of each or none. Write SECRET_VARIABLES on one
 #: line with double quotes.
-SECRET_VARIABLES: list[str] = ["CLOUDFLARE_TOOLS_GRANT_KEY"]
+SECRET_VARIABLES: list[str] = ["CLOUDFLARE_TOOLS_GRANT_KEY", "CLOUDFLARE_API_TOKEN*", "CLOUDFLARE_ACCOUNT_ID*"]
 
 #: The emoji each toolset is shown with; empty by default until a project adds its own.
 TOOLSET_EMOJI: dict[str, str] = {

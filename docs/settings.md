@@ -130,7 +130,9 @@ Set the variables where each harness starts the tools:
   environment the harness runs in.
 - **Hermes** passes the environment it runs in, but a gateway already running
   keeps the one it started with: restart it (`hermes gateway restart`) after
-  setting or changing one.
+  setting or changing one. A gateway that serves several profiles gives the
+  tools the pairs of the profile whose turn calls them and none of another
+  profile's, so keep each pair in its profile's `.env` or secret source.
 - **Codex** passes a plugin's server only a few basic variables (such as
   `PATH` and `HOME`) and the settings' variables its manifest names, never the
   credentials. Add a server of the same name to `~/.codex/config.toml`, which
