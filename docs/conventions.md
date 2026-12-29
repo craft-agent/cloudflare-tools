@@ -751,8 +751,8 @@ package adds to it.
 - **`describe` reads what `execute` reads, with the same code.** The
   description is planned by the function the call runs on, so it cannot
   promise a write the call would not make. Where `execute` would refuse,
-  `describe` throws, and the prompt shows the intent and the targets; the
-  call then fails with its own message.
+  `describe` throws, and a native plugin then asks no one: the call fails
+  with its own message.
 - **Values are what Cloudflare reports**: the zone's name, a record's name
   relative to its zone (`@` for the apex), the value it holds now. An
   argument stands in only for what does not exist yet, and then as the call
