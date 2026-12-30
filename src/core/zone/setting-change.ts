@@ -276,6 +276,7 @@ export function defineSettingChangeTool(variant: SettingChangeVariant, deps?: Cl
     output,
     targets: (args, ctx) => settingTargets(args, ctx, deps),
     describe: (args, ctx) => describeSettingChange(variant, args, ctx, deps),
+    needsDescription: variant.weakens || undefined,
     execute: (args, ctx) => changeSettings(variant, args, ctx, deps),
   })
 }
