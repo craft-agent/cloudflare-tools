@@ -33,6 +33,6 @@ export const PROJECT = {
   defaultToolsets: ["account", "zones", "dns", "workers", "pages"] as readonly string[],
   /** The package's own settings, which the tools themselves read: each snake_case name and its type, with bounds when it needs them. */
   options: {} as Readonly<Record<string, OptionSpec>>,
-  /** The environment variables the tools read besides the settings, which Codex forwards to the server after them. */
+  /** The environment variables the tools read besides the settings, which Codex forwards to the server after them. One that holds a credential is also in the Hermes plugin's `SECRET_VARIABLES`. */
   toolVariables: [] as readonly string[],
 } as const

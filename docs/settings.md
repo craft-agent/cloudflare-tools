@@ -62,6 +62,23 @@ bounds. Where each harness reads them:
   `display.language` (or `HERMES_LANGUAGE`), the language of its approval
   buttons, and else stays in English.
 
+  Under a gateway that serves several profiles (`gateway.multiplex_profiles`),
+  the command line gets the secrets of the profile whose turn calls it, over
+  the gateway's own environment. Keep the grant key and the tools' credentials
+  in each profile's `.env` or secret source: one set only in the gateway's
+  environment reaches no profile but the one the gateway was started for.
+  Profiles with different grant keys need a `grants_dir` each, since a grant
+  signed with another key counts as tampered with and stops every unattended
+  write. Any other variable of the gateway, such as
+  `CLOUDFLARE_TOOLS_READ_ONLY`, holds for every profile that does not set it
+  itself.
+
+  This describes plugins that run inside the gateway, Hermes's default. With
+  `plugins.isolation: host`, Hermes builds the environment of each profile's
+  plugins itself: a secret set only in the gateway's environment can then
+  reach every profile, and a setting from the `.env` of the profile the
+  gateway was started for reaches no other.
+
 - **Claude Code, Grok Build and Antigravity** start the plugin's server without
   flags and pass it the client's environment, so set the variables in the
   environment the harness runs in.
@@ -113,7 +130,9 @@ Set the variables where each harness starts the tools:
   environment the harness runs in.
 - **Hermes** passes the environment it runs in, but a gateway already running
   keeps the one it started with: restart it (`hermes gateway restart`) after
-  setting or changing one.
+  setting or changing one. A gateway that serves several profiles gives the
+  tools the pairs of the profile whose turn calls them and none of another
+  profile's, so keep each pair in its profile's `.env` or secret source.
 - **Codex** passes a plugin's server only a few basic variables (such as
   `PATH` and `HOME`) and the settings' variables its manifest names, never the
   credentials. Add a server of the same name to `~/.codex/config.toml`, which
